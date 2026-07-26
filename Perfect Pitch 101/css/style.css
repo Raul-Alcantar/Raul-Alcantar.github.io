@@ -1,0 +1,420 @@
+/* ------------------------------
+   CONFIGURACIÓN GENERAL
+------------------------------ */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #11131a;
+
+    font-family: Arial, sans-serif;
+
+    color: #ffffff;
+
+    overflow-x: hidden;
+}
+
+
+/* ------------------------------
+   CONTENEDOR PRINCIPAL
+------------------------------ */
+
+.app {
+    width: min(90%, 520px);
+
+    padding: clamp(30px, 5vw, 50px)
+             clamp(20px, 4vw, 40px);
+
+    background: #1b1e27;
+
+    border: 1px solid #303442;
+
+    border-radius: clamp(18px, 3vw, 24px);
+
+    text-align: center;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+
+/* ------------------------------
+   TÍTULO
+------------------------------ */
+
+h1 {
+    font-size: clamp(26px, 5vw, 34px);
+
+    font-weight: 700;
+
+    letter-spacing: -1px;
+
+    margin-bottom: 10px;
+}
+
+
+.instruccion {
+    font-size: clamp(14px, 2vw, 16px);
+
+    color: #9da3b4;
+
+    margin-bottom: clamp(25px, 4vw, 35px);
+}
+
+
+/* ------------------------------
+   CÍRCULO DE LA NOTA
+------------------------------ */
+
+.nota-container {
+    /*
+       155px mínimo
+       25vw según pantalla
+       220px máximo
+    */
+    width: clamp(155px, 25vw, 220px);
+    height: clamp(155px, 25vw, 220px);
+
+    margin: 0 auto clamp(25px, 4vw, 35px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #14161e;
+
+    border: 2px solid #3a3f50;
+
+    border-radius: 50%;
+
+    box-shadow:
+        inset 0 0 30px rgba(0, 0, 0, 0.25);
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* ------------------------------
+   ONDAS DE LA VOZ
+------------------------------ */
+
+.onda-voz {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 100%;
+    height: 100%;
+
+    border: 2px solid #3a3f50;
+
+    border-radius: 50%;
+
+    transform:
+        translate(-50%, -50%)
+        scale(1);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+    transition:
+        transform 0.08s ease-out,
+        opacity 0.08s ease-out;
+}
+
+
+/* ------------------------------
+   NOTA
+------------------------------ */
+
+#nota {
+    /*
+       Se adapta junto con el círculo
+    */
+    font-size: clamp(60px, 10vw, 90px);
+
+    font-weight: 700;
+
+    letter-spacing: clamp(-3px, -0.4vw, -4px);
+
+    color: #ffffff;
+
+    position: relative;
+
+    z-index: 10;
+}
+
+
+/* ------------------------------
+   BOTÓN
+------------------------------ */
+
+button {
+
+    margin-top: 16px;
+
+    padding:
+        clamp(12px, 2vw, 14px)
+        clamp(20px, 4vw, 28px);
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: #ffffff;
+
+    color: #14161e;
+
+    font-size: clamp(14px, 2vw, 16px);
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+
+button:hover {
+    transform: translateY(-2px);
+
+    background: #eeeeee;
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+
+button:active {
+    transform: translateY(0);
+
+    box-shadow: none;
+}
+
+
+/* ------------------------------
+   ESTADO
+------------------------------ */
+
+#estado {
+    min-height: 24px;
+
+    margin-top: clamp(30px, 5vw, 40px);
+
+    font-size: clamp(13px, 2vw, 16px);
+
+    color: #9da3b4;
+}
+
+
+/* ==================================================
+   TELÉFONOS PEQUEÑOS
+   Hasta 380px
+================================================== */
+
+@media (max-width: 380px) {
+
+    .app {
+        width: calc(100% - 20px);
+
+        padding:
+            28px
+            15px;
+    }
+
+
+    .nota-container {
+        width: 155px;
+        height: 155px;
+    }
+
+
+    #nota {
+        font-size: 60px;
+    }
+
+
+    button {
+        width: 100%;
+
+        max-width: 240px;
+    }
+}
+
+
+/* ==================================================
+   TABLET
+   768px - 1023px
+================================================== */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+
+    .app {
+        width: min(80%, 560px);
+    }
+}
+
+
+/* ==================================================
+   PANTALLAS MUY PEQUEÑAS EN ALTURA
+   Ej. celular horizontal
+================================================== */
+
+@media (max-height: 600px) and (orientation: landscape) {
+
+    body {
+        align-items: flex-start;
+
+        padding: 15px 0;
+
+        overflow-y: auto;
+    }
+
+
+    .app {
+        margin: 10px auto;
+
+        padding: 25px 30px;
+    }
+
+
+    h1 {
+        font-size: 26px;
+
+        margin-bottom: 5px;
+    }
+
+
+    .instruccion {
+        margin-bottom: 15px;
+    }
+
+
+    .nota-container {
+        width: 140px;
+        height: 140px;
+
+        margin-bottom: 15px;
+    }
+
+
+    #nota {
+        font-size: 55px;
+    }
+
+
+    #estado {
+        margin-top: 12px;
+
+        min-height: 18px;
+    }
+
+
+    button {
+        padding: 10px 20px;
+    }
+}
+
+
+/* ------------------------------
+   PANTALLA DE ÉXITO
+------------------------------ */
+
+#pantalla-exito {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 9999;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background: #11131a;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition: opacity 0.15s ease;
+}
+
+
+#pantalla-exito.mostrar {
+    opacity: 1;
+
+    visibility: visible;
+}
+
+
+.mensaje-exito {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 15px;
+
+    font-size: clamp(30px, 6vw, 42px);
+
+    font-weight: 700;
+
+    transform: scale(0.8);
+
+    transition: transform 0.2s ease;
+}
+
+
+#pantalla-exito.mostrar .mensaje-exito {
+    transform: scale(1);
+}
+
+
+.check {
+    width: clamp(75px, 12vw, 100px);
+
+    height: clamp(75px, 12vw, 100px);
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    border: 4px solid #ffffff;
+
+    border-radius: 50%;
+
+    font-size: clamp(44px, 7vw, 60px);
+
+    line-height: 1;
+}

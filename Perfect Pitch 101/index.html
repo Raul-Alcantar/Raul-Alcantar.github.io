@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Perfect Pitch 101</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main class="app">
+
+        <h1>Perfect Pitch 101</h1>
+
+        <p class="instruccion">
+            Canta la nota mostrada
+        </p>
+
+
+        <!-- ------------------------------
+             CÍRCULO DE LA NOTA + ONDAS
+        ------------------------------- -->
+
+        <div
+            id="nota-container"
+            class="nota-container"
+        >
+
+            <!-- Ondas de la voz -->
+            <div class="onda-voz onda-1"></div>
+            <div class="onda-voz onda-2"></div>
+            <div class="onda-voz onda-3"></div>
+
+
+            <!-- Nota -->
+            <h2 id="nota">
+                Do#
+            </h2>
+
+        </div>
+
+
+        <!-- ------------------------------
+             ESTADO
+        ------------------------------- -->
+
+        <p id="estado">
+            Micrófono apagado
+        </p>
+
+
+        <!-- ------------------------------
+             BOTÓN
+        ------------------------------- -->
+
+        <button id="iniciar">
+            Comenzar
+        </button>
+
+    </main>
+
+
+    <!-- ------------------------------
+         PANTALLA DE ÉXITO
+    ------------------------------- -->
+
+    <div id="pantalla-exito">
+
+        <div class="mensaje-exito">
+
+            <div class="check">
+                ✓
+            </div>
+
+            <div>
+                ¡Correcto!
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
